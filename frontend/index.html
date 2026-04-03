@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContentCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>ContentCraft</h1>
+    <span>Content Block Editor</span>
+  </header>
+
+  <div class="layout">
+
+    <!-- LEFT: Form -->
+    <section class="form-panel">
+
+      <div class="field">
+        <label for="heading">Heading <sup>*</sup></label>
+        <input type="text" id="heading" placeholder="Enter a headline" autocomplete="off" />
+        <span class="err" id="err-heading"></span>
+      </div>
+
+      <div class="field">
+        <label>Paragraph <sup>*</sup> <small>— rich text</small></label>
+        <div class="rte" id="rte-wrap">
+          <div class="rte-toolbar">
+            <button type="button" onclick="fmt('bold')">B</button>
+            <button type="button" onclick="fmt('italic')">I</button>
+            <button type="button" onclick="fmt('underline')">U</button>
+            <button type="button" onclick="fmt('insertUnorderedList')">• List</button>
+            <button type="button" onclick="fmt('removeFormat')">Clear</button>
+          </div>
+          <div class="rte-body" id="paragraph" contenteditable="true" data-placeholder="Write your content here…"></div>
+        </div>
+        <span class="err" id="err-paragraph"></span>
+      </div>
+
+      <div class="field">
+        <label for="backgroundImage">Background Image URL <sup>*</sup></label>
+        <input type="url" id="backgroundImage" placeholder="https://example.com/photo.jpg" />
+        <span class="err" id="err-backgroundImage"></span>
+      </div>
+
+      <div class="field">
+        <label>Text Color <sup>*</sup> <small>— hex code</small></label>
+        <div class="color-row">
+          <input type="color" id="colorPicker" value="#ffffff" />
+          <input type="text" id="textColorHex" placeholder="#FFFFFF" maxlength="7" spellcheck="false" />
+        </div>
+        <span class="err" id="err-textColor"></span>
+      </div>
+
+      <button id="submitBtn" onclick="handleSubmit()">
+        <span class="btn-spinner"></span>
+        <span class="btn-label">Publish Block</span>
+      </button>
+
+    </section>
+
+    <!-- RIGHT: Preview -->
+    <section class="preview-panel">
+
+      <div class="preview-card">
+        <div class="preview-bg" id="previewBg"></div>
+
+        <div class="empty-hint" id="emptyState">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+          </svg>
+          <p>Your preview will appear here</p>
+        </div>
+
+        <div class="preview-content">
+          <p class="published-tag" id="previewEyebrow">Published</p>
+          <h2 id="previewHeading"></h2>
+          <div id="previewParagraph"></div>
+        </div>
+      </div>
+
+      <div class="meta-bar" id="previewMeta">
+        <div class="meta-color">
+          <span class="color-dot" id="metaDot"></span>
+          <span id="metaColorVal"></span>
+        </div>
+        <span class="meta-status">✓ Submitted</span>
+      </div>
+
+    </section>
+  </div>
+
+  <div id="toast">
+    <span id="toastIcon"></span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
