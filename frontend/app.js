@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3001/api/content";
+const API_URL = "https://contentcraft.onrender.com/api/content";
 
 const headingInput = document.getElementById("heading");
 const paragraphEl = document.getElementById("paragraph");
